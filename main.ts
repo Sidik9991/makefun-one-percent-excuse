@@ -93,4 +93,5 @@ if (
   const fixed = shrinkToFit(text);
   writeFileSync("/output/entry.txt", fixed + "\n", "utf8");
 }
-console.log(`wrote ${text.length} chars: ${text}`);
+const finalText = readFileSync("/output/entry.txt", "utf8").replace(/\n$/, "");
+console.log(`wrote ${finalText.length} chars: ${finalText}`);
